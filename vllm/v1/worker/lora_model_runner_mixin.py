@@ -69,11 +69,6 @@ class LoRAModelRunnerMixin:
         if not hasattr(self, "lora_manager"):
             raise RuntimeError("LoRA is not enabled. Use --enable-lora to enable LoRA.")
 
-    def token_logits_rows(self, start: int, end: int) -> AbstractContextManager:
-        if not hasattr(self, "lora_manager"):
-            return nullcontext()
-        return self.lora_manager.token_logits_rows(start, end)
-
     @contextmanager
     def maybe_setup_dummy_loras(
         self, lora_config: LoRAConfig | None, remove_lora: bool = True
